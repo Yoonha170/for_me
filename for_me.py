@@ -6,7 +6,7 @@ import io
 import base64
 import random
 import time
-from datetime import datetime datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta
 
 plt.rcParams['font.family'] = ['Malgun Gothic', 'NanumGothic', 'sans-serif']
 plt.rcParams['axes.unicode_minus'] = False
