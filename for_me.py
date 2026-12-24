@@ -403,7 +403,7 @@ elif st.session_state.screen_state == "open":
                 with st.expander(f"📄 {msg['title']} ({msg['page']}쪽)"):
                     st.caption(f"보낸이: {msg['sender']} | 꽃말: {msg['flower']}")
                     st.write(msg["content"])
-         st.divider()
+         
          st.markdown("### 🔄 전체 · 부분 초기화")
          reset_opt = st.selectbox(
             "초기화할 항목을 선택하세요",
