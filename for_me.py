@@ -404,10 +404,10 @@ elif st.session_state.screen_state == "open":
                     st.caption(f"보낸이: {msg['sender']} | 꽃말: {msg['flower']}")
                     st.write(msg["content"])
          
-         st.markdown("### 🔄 전체 · 부분 초기화")
-         reset_opt = st.selectbox(
-            "초기화할 항목을 선택하세요",
-            [
+        st.markdown("### 🔄 전체 · 부분 초기화")
+        reset_opt = st.selectbox(
+        "초기화할 항목을 선택하세요",
+        [
                 "✨ 전체 초기화 (책 표지부터 처음처럼 시작)",
                 "👼 아기 천사 배경·의상·소품만 초기화",
                 "📮 빨간 우체통 편지함만 비우기",
