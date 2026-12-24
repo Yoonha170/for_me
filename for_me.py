@@ -157,6 +157,15 @@ def generate_ambient_preview(track_name):
     return buf.getvalue()
 
 default_states = {
+    "saved_theme": "자동/일반",
+    "saved_weather": "☀️ 맑음",
+    "saved_bgm": "가사 없는 음악",
+    "saved_bg_place": "포근한 구름방",
+    "saved_season": "🌸 봄 의상",
+    "saved_outfit": "봄-포근한 파스텔 니트와 면바지",
+    "saved_acc": ["기본 날개", "기본 천사링"],
+    "saved_mood": "평온함",
+    "saved_emoji": "😊",
     "screen_state": "cover",
     "book_title": "",
     "book_color": "파스텔 핑크",
