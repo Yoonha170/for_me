@@ -416,7 +416,7 @@ elif st.session_state.screen_state == "open":
                 "🌙 오늘의 마음 조각 한 줄 일기만 초기화"
             ]
         )
-        if st.button("🗑️ 선택한 항목 초기화 실행", use_container_width=True):
+           if st.button("🗑️ 선택한 항목 초기화 실행", use_container_width=True):
             if "전체 초기화" in reset_opt:
                 for k in list(st.session_state.keys()):
                     del st.session_state[k]
