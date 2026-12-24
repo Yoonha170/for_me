@@ -6,7 +6,7 @@ import io
 import base64
 import random
 import time
-from datetime import datetime
+from datetime import datetime datetime, timezone, timedelta
 
 plt.rcParams['font.family'] = ['Malgun Gothic', 'NanumGothic', 'sans-serif']
 plt.rcParams['axes.unicode_minus'] = False
@@ -320,7 +320,7 @@ elif st.session_state.screen_state == "closed":
             st.session_state.pending_sound = "click"
             st.rerun()
 elif st.session_state.screen_state == "open":
-    now = datetime.now()
+    now = datetime.now(timezone(timedelta(hours=9)))
     is_day = 6 <= now.hour < 18
     is_xmas_date = (now.month == 12 and (now.day == 24 or now.day == 25))
 
