@@ -416,28 +416,28 @@ elif st.session_state.screen_state == "open":
                 "🌙 오늘의 마음 조각 한 줄 일기만 초기화"
             ]
         )
-           if st.button("🗑️ 선택한 항목 초기화 실행", use_container_width=True):
-            if "전체 초기화" in reset_opt:
-                for k in list(st.session_state.keys()):
-                    del st.session_state[k]
-            elif "아기 천사" in reset_opt:
-                st.session_state.saved_bg_place = "포근한 구름방"
-                st.session_state.saved_season = "🌸 봄 의상"
-                st.session_state.saved_outfit = "봄-포근한 파스텔 니트와 면바지"
-                st.session_state.saved_acc = ["기본 날개", "기본 천사링"]
-            elif "우체통" in reset_opt:
-                st.session_state.mailbox = []
-            elif "언어의 온도" in reset_opt:
-                st.session_state.heal_count = 0
-            elif "독서" in reset_opt:
-                st.session_state.selected_quote = None
-                st.session_state.reading_active = False
-                st.session_state.reading_elapsed_sec = 0
-                st.session_state.last_tick = None
-                st.session_state.reading_logs = []
-            elif "마음 조각" in reset_opt:
-                st.session_state.daily_notes = []
-            st.rerun()
+        if st.button("🗑️ 선택한 항목 초기화 실행", use_container_width=True):
+        if "전체 초기화" in reset_opt:
+            for k in list(st.session_state.keys()):
+                del st.session_state[k]
+        elif "아기 천사" in reset_opt:
+            st.session_state.saved_bg_place = "포근한 구름방"
+            st.session_state.saved_season = "🌸 봄 의상"
+            st.session_state.saved_outfit = "봄-포근한 파스텔 니트와 면바지"
+            st.session_state.saved_acc = ["기본 날개", "기본 천사링"]
+        elif "우체통" in reset_opt:
+            st.session_state.mailbox = []
+        elif "언어의 온도" in reset_opt:
+            st.session_state.heal_count = 0
+        elif "독서" in reset_opt:
+            st.session_state.selected_quote = None
+            st.session_state.reading_active = False
+            st.session_state.reading_elapsed_sec = 0
+            st.session_state.last_tick = None
+            st.session_state.reading_logs = []
+        elif "마음 조각" in reset_opt:
+            st.session_state.daily_notes = []
+        st.rerun()
 
 
     is_xmas = (theme_mode == "🎄 크리스마스 스페셜")
