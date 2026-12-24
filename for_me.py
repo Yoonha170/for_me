@@ -403,6 +403,42 @@ elif st.session_state.screen_state == "open":
                 with st.expander(f"📄 {msg['title']} ({msg['page']}쪽)"):
                     st.caption(f"보낸이: {msg['sender']} | 꽃말: {msg['flower']}")
                     st.write(msg["content"])
+         st.divider()
+         st.markdown("### 🔄 전체 · 부분 초기화")
+         reset_opt = st.selectbox(
+            "초기화할 항목을 선택하세요",
+            [
+                "✨ 전체 초기화 (책 표지부터 처음처럼 시작)",
+                "👼 아기 천사 배경·의상·소품만 초기화",
+                "📮 빨간 우체통 편지함만 비우기",
+                "🩹 언어의 온도 치유 횟수만 초기화",
+                "📖 문학 명언·독서 시간·감상평만 초기화",
+                "🌙 오늘의 마음 조각 한 줄 일기만 초기화"
+            ]
+        )
+        if st.button("🗑️ 선택한 항목 초기화 실행", use_container_width=True):
+            if "전체 초기화" in reset_opt:
+                for k in list(st.session_state.keys()):
+                    del st.session_state[k]
+            elif "아기 천사" in reset_opt:
+                st.session_state.saved_bg_place = "포근한 구름방"
+                st.session_state.saved_season = "🌸 봄 의상"
+                st.session_state.saved_outfit = "봄-포근한 파스텔 니트와 면바지"
+                st.session_state.saved_acc = ["기본 날개", "기본 천사링"]
+            elif "우체통" in reset_opt:
+                st.session_state.mailbox = []
+            elif "언어의 온도" in reset_opt:
+                st.session_state.heal_count = 0
+            elif "독서" in reset_opt:
+                st.session_state.selected_quote = None
+                st.session_state.reading_active = False
+                st.session_state.reading_elapsed_sec = 0
+                st.session_state.last_tick = None
+                st.session_state.reading_logs = []
+            elif "마음 조각" in reset_opt:
+                st.session_state.daily_notes = []
+            st.rerun()
+
 
     is_xmas = (theme_mode == "🎄 크리스마스 스페셜")
     time_label = "☀️ 포근한 낮" if is_day else "🌙 고요한 밤"
@@ -421,12 +457,13 @@ elif st.session_state.screen_state == "open":
 
     with angel_col1:
         st.markdown(f"#### 👼 {st.session_state.angel_name} 꾸미기")
-        bg_place = st.selectbox(
-            "배경 테마",
-            ["포근한 구름방", "햇살 도서관", "별빛 정원", "시원한 해변", "고즈넉한 한옥 마루"]
-        )
-        season_cat = st.selectbox("의상 계절/분류", ["🌸 봄 의상", "☀️ 여름 의상", "🍂 가을 의상", "❄️ 겨울 의상", "🌙 잠옷"])
+        bg_places = ["포근한 구름방", "햇살 도서관", "별빛 정원", "시원한 해변", "고즈넉한 한옥 마루"]
+        bg_place = st.selectbox("배경 테마", bg_places, index=bg_places.index(st.session_state.saved_bg_place))
+        st.session_state.saved_bg_place = bg_place
 
+        seasons = ["🌸 봄 의상", "☀️ 여름 의상", "🍂 가을 의상", "❄️ 겨울 의상", "🌙 잠옷"]
+        season_cat = st.selectbox("의상 계절/분류", seasons, index=seasons.index(st.session_state.saved_season))
+        st.session_state.saved_season = season_cat
         wardrobe = {
             "🌸 봄 의상": ["봄-포근한 파스텔 니트와 면바지", "봄-하늘하늘한 꽃무늬 원피스", "봄-단정한 트렌치코트와 긴바지", "봄-산뜻한 가디건과 롱스커트", "봄-캐주얼한 셔츠와 청바지"],
             "☀️ 여름 의상": ["여름-시원한 반팔과 반바지", "여름-하늘하늘한 민소매 원피스", "여름-마린룩 세일러 반팔 세트", "여름-통풍 잘되는 린넨 셔츠와 반바지", "여름-발랄한 멜빵 반바지 세트"],
@@ -434,13 +471,20 @@ elif st.session_state.screen_state == "open":
             "❄️ 겨울 의상": ["겨울-두꺼운 롱패딩과 기모 긴바지", "겨울-포근한 양털 플리스와 긴바지", "겨울-따뜻한 울 코트와 터틀넥 니트", "겨울-귀여운 누빔 패딩 점퍼 세트", "겨울-눈사람 스웨터와 두툼한 긴바지"],
             "🌙 잠옷": ["잠옷-시원한 반팔 반바지", "잠옷-하늘하늘 원피스 잠옷", "잠옷-포근한 긴팔 긴바지"]
         }
-        selected_outfit = st.selectbox("의상 선택", wardrobe[season_cat])
+
+        outfits = wardrobe[season_cat]
+        def_out_idx = outfits.index(st.session_state.saved_outfit) if st.session_state.saved_outfit in outfits else 0
+        selected_outfit = st.selectbox("의상 선택", outfits, index=def_out_idx)
+        st.session_state.saved_outfit = selected_outfit
 
         accessories = st.multiselect(
             "소품 중복 착용 (여러 개 선택 가능)",
             ["기본 날개", "기본 천사링", "반짝이는 하트", "앙증맞은 새싹", "동글동글 독서 안경", "향기로운 꽃 화관", "포근한 목도리", "따뜻한 비니", "벙어리 장갑", "귀여운 크로스백"],
-            default=["기본 날개", "기본 천사링"]
+            default=st.session_state.saved_acc
         )
+        st.session_state.saved_acc = accessories
+
+        
 
     with angel_col2:
         bg_emojis = {
